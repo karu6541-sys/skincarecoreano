@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Skin Control</title>
+
+<meta name="theme-color" content="#B7A6E8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Skin Control" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" href="./icons/favicon-32.png" type="image/png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ONBOARDING -->
+  <section id="view-onboarding" class="view">
+    <div class="onboarding-wrap">
+      <div class="onboarding-icon" aria-hidden="true">
+        <img src="./icons/icon-192.png" alt="" width="72" height="72" />
+      </div>
+      <h1>Bienvenida a Skin Control</h1>
+      <p class="subtitle">Organizá tu rutina de skincare coreano de manera simple y constante.</p>
+
+      <form id="onboarding-form">
+        <label for="ob-name">Tu nombre</label>
+        <input id="ob-name" type="text" placeholder="¿Cómo te llamás?" required maxlength="30" />
+
+        <label for="ob-skin">Tipo de piel</label>
+        <select id="ob-skin">
+          <option value="">Todavía no lo sé</option>
+          <option value="grasa">Grasa</option>
+          <option value="seca">Seca</option>
+          <option value="mixta">Mixta</option>
+          <option value="sensible">Sensible</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Comenzar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP SHELL (visible después del onboarding) -->
+  <div id="app-shell" class="hidden">
+
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-title">Skin Control</div>
+      <button id="btn-settings" class="icon-btn" aria-label="Configuración" title="Configuración">⚙️</button>
+    </header>
+
+    <main id="main-content">
+
+      <!-- INICIO -->
+      <section id="view-home" class="view screen">
+        <h1 id="home-greeting">Hola</h1>
+        <p class="muted" id="home-date"></p>
+        <p class="muted" id="home-skintype"></p>
+        <p class="tagline">Así viene tu rutina de hoy.</p>
+
+        <div class="routine-blocks">
+          <div class="routine-block">
+            <h3>🌤️ Rutina de mañana</h3>
+            <ul id="home-morning-steps" class="step-list"></ul>
+          </div>
+          <div class="routine-block">
+            <h3>🌙 Rutina de noche</h3>
+            <ul id="home-night-steps" class="step-list"></ul>
+          </div>
+        </div>
+
+        <h3 class="section-title">Resumen rápido</h3>
+        <div class="cards-row">
+          <div class="summary-card">
+            <span class="summary-label">Racha actual</span>
+            <span class="summary-value" id="home-streak">—</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Último producto</span>
+            <span class="summary-value" id="home-last-product">—</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Último quiz</span>
+            <span class="summary-value" id="home-last-quiz">—</span>
+          </div>
+        </div>
+
+        <h3 class="section-title">Accesos rápidos</h3>
+        <div class="quick-actions">
+          <button class="quick-btn" data-nav="rutina">📝 Registrar rutina de hoy</button>
+          <button class="quick-btn" data-nav="catalogo">📖 Ver catálogo</button>
+          <button class="quick-btn" data-nav="quiz">🧪 Hacer el Quiz</button>
+        </div>
+      </section>
+
+      <!-- RUTINA -->
+      <section id="view-rutina" class="view screen hidden">
+        <h1>Rutina</h1>
+        <p class="muted">Registrá los pasos de tu rutina de mañana o de noche.</p>
+
+        <form id="routine-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="routine-date">Fecha</label>
+              <input type="date" id="routine-date" required />
+            </div>
+            <div class="field">
+              <label for="routine-moment">Momento</label>
+              <select id="routine-moment" required>
+                <option value="morning">Mañana</option>
+                <option value="night">Noche</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Pasos realizados</label>
+          <div id="routine-steps-list" class="steps-checklist"></div>
+
+          <label for="routine-note">Nota adicional (opcional)</label>
+          <textarea id="routine-note" rows="2" placeholder="Ej: piel un poco más sensible hoy"></textarea>
+
+          <button type="submit" class="btn-primary">Guardar rutina</button>
+        </form>
+
+        <h3 class="section-title">Historial de rutinas</h3>
+        <div id="routine-history" class="history-list"></div>
+      </section>
+
+      <!-- CATÁLOGO -->
+      <section id="view-catalogo" class="view screen hidden">
+        <h1>Catálogo</h1>
+        <p class="muted">Productos e ingredientes típicos del skincare coreano, a modo de referencia.</p>
+
+        <input type="search" id="catalog-search" placeholder="Buscar producto o ingrediente…" />
+
+        <div id="catalog-filters" class="chip-row"></div>
+
+        <div id="catalog-list" class="catalog-list"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="view-quiz" class="view screen hidden">
+        <h1>Quiz de piel</h1>
+        <p class="muted">Respondé estas preguntas y te sugerimos una rutina para empezar.</p>
+
+        <form id="quiz-form"></form>
+
+        <button id="quiz-submit" class="btn-primary">Ver mi rutina sugerida</button>
+
+        <div id="quiz-result" class="quiz-result hidden"></div>
+      </section>
+
+      <!-- PROGRESO -->
+      <section id="view-progreso" class="view screen hidden">
+        <h1>Progreso</h1>
+
+        <div class="segmented" id="progreso-segmented">
+          <button class="segmented-btn active" data-range="today">Hoy</button>
+          <button class="segmented-btn" data-range="week">Últimos 7 días</button>
+        </div>
+
+        <div id="progreso-today" class="progreso-panel">
+          <div class="cards-row">
+            <div class="summary-card">
+              <span class="summary-label">Pasos mañana</span>
+              <span class="summary-value" id="today-morning-count">—</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Pasos noche</span>
+              <span class="summary-value" id="today-night-count">—</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Racha actual</span>
+              <span class="summary-value" id="today-streak">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="progreso-week" class="progreso-panel hidden">
+          <div id="week-chart" class="week-chart"></div>
+          <div class="cards-row">
+            <div class="summary-card">
+              <span class="summary-label">Mañanas completas</span>
+              <span class="summary-value" id="week-morning-days">—</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Noches completas</span>
+              <span class="summary-value" id="week-night-days">—</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Racha más larga</span>
+              <span class="summary-value" id="week-best-streak">—</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Observaciones</h3>
+        <ul id="progreso-observations" class="observations-list"></ul>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" data-nav="home"><span class="nav-icon">🏠</span><span>Inicio</span></button>
+      <button class="nav-btn" data-nav="rutina"><span class="nav-icon">📝</span><span>Rutina</span></button>
+      <button class="nav-btn" data-nav="catalogo"><span class="nav-icon">📖</span><span>Catálogo</span></button>
+      <button class="nav-btn" data-nav="quiz"><span class="nav-icon">🧪</span><span>Quiz</span></button>
+      <button class="nav-btn" data-nav="progreso"><span class="nav-icon">📈</span><span>Progreso</span></button>
+    </nav>
+  </div>
+
+  <!-- MODAL CONFIGURACIÓN -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Configuración</h2>
+
+      <label for="settings-name">Nombre</label>
+      <input id="settings-name" type="text" maxlength="30" />
+
+      <label for="settings-skin">Tipo de piel</label>
+      <select id="settings-skin">
+        <option value="">Todavía no lo sé</option>
+        <option value="grasa">Grasa</option>
+        <option value="seca">Seca</option>
+        <option value="mixta">Mixta</option>
+        <option value="sensible">Sensible</option>
+      </select>
+
+      <button id="settings-save" class="btn-primary">Guardar cambios</button>
+
+      <hr />
+
+      <button id="settings-delete-demo" class="btn-secondary">Eliminar datos de demostración</button>
+      <button id="settings-delete-all" class="btn-danger">Borrar todos los registros</button>
+
+      <p class="disclaimer">Skin Control es una herramienta de organización y registro personal. No brinda diagnósticos dermatológicos ni reemplaza la consulta con profesionales de la piel.</p>
+
+      <button id="settings-close" class="btn-text">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-card">
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn-secondary">Cancelar</button>
+        <button id="confirm-accept" class="btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
